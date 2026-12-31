@@ -1,0 +1,281 @@
+
+\documentclass[${FONT}pt $DRAFT]{$DOCUMENT} % ,draft
+
+%%
+%% Capture ENV vars from envsubst
+%%
+
+\def\COMMITHASH{$COMMIT_HASH}
+\def\COMMITTS{$COMMIT_TS}
+\def\COVERFACE{$COVERFACE}
+\def\COVERBACK{$COVERBACK}
+\def\TITLE{$TITLE}
+\def\DOMAIN{$DOMAIN}
+\def\EBOOK{$EBOOK}
+\def\EMAIL{$EMAIL}
+\def\KINDLE{$KINDLE}
+\def\LARGE{$LARGE}
+\def\NARROW{$NARROW}
+\def\PHONE{$PHONE}
+\def\PRINT{$PRINT}
+\def\QR{$QR}
+\def\DMK{$DMK}
+\def\TABLET{$TABLET}
+
+%%
+%% Constants
+%%
+
+\def\NIL{}
+\def\TRUE{true}
+
+%%
+%% if selectors
+%%
+
+\input{ifs}
+
+% globals
+\newlength{\marginparoffset}
+\setlength{\marginparoffset}{0mm}
+
+\usepackage{cmap}
+
+\usepackage[T1,T2A]{fontenc}
+\usepackage{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+
+% ToC
+\usepackage{tocloft}
+
+% QR draft
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, decorations.markings}
+
+% better captions
+\usepackage[font=small]{caption}
+\captionsetup{labelsep=period}
+\captionsetup[listing]{name=Листинг}
+\captionsetup[figure]{name=Рис.}
+\DeclareCaptionLabelFormat{lis}{Листинг #2}
+
+% for proper ' and `
+\usepackage{textcomp}
+\usepackage{upquote}
+
+%% smart arrows
+\usepackage{amssymb}
+
+% svg
+\usepackage{svg}
+
+% to replace strings
+\usepackage{xstring}
+
+% extra space at the end of macros
+\usepackage{xspace}
+
+% http://www.khirevich.com/latex/microtype/
+\usepackage[
+  activate={true, nocompatibility},
+  final,
+  tracking=true,
+  kerning=true,
+  spacing=true,
+  factor=1100,
+  stretch=10,
+  shrink=10
+]{microtype}
+
+% figures
+\usepackage{float}
+
+% https://tex.stackexchange.com/a/417276
+% ifthispageodd macro
+\usepackage{scrextend}
+
+% underline
+\usepackage[normalem]{ulem}
+
+% for QR codes in
+\usepackage{qrcode}
+
+% bold ttf in english
+\renewcommand{\ttdefault}{lmtt}
+
+% better macro args
+\usepackage{xparse}
+
+% file trees
+\usepackage{dirtree}
+\input{DT}
+
+% code highlight
+\usepackage[newfloat=true]{minted}
+\usemintedstyle{print}
+\SetupFloatingEnvironment{listing}{placement=H}
+
+\ifnarrow
+\setminted{breaklines=true}
+\fi
+
+% mobile headers
+\ifnarrow
+\usepackage{sectsty}
+\sectionfont{\raggedright}
+\subsectionfont{\raggedright}
+\subsubsectionfont{\raggedright}
+\fi
+
+% index
+\usepackage{index}
+\newindex{default}{idx}{ind}{Предметный указатель}
+\usepackage[
+  unbalanced,
+  itemlayout=abshang,
+  indentunit=0.25em,
+  totoc
+]{idxlayout}
+\ifnarrow
+\idxlayout{columns=1}
+\else
+\idxlayout{columns=2}
+\fi
+
+% href ursl for ebooks
+\ifebook
+\usepackage[hidelinks, hyperindex=false]{hyperref}
+\fi
+
+% no indent for items in lists (in mobile)
+\ifnarrow
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=*}
+\fi
+
+%% geometry presets
+\input{$GEOMETRY}
+
+%% \geometry{showframe} %% debug frames
+
+\setlength{\parskip}{0.32em}
+
+\pagestyle{plain}
+\pagenumbering{arabic}
+
+\setcounter{tocdepth}{1}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\tolerance=500
+\hyphenpenalty=500
+\hfuzz=0.5pt
+\emergencystretch=5pt
+
+\input{macro}
+
+\author{Иван Гришаев}
+\title{Clojure на производстве. Том второй}
+\date{}
+
+\usepackage{pdfpages}
+
+%%
+%% Kindle or Phone
+%%
+\ifnarrow
+
+%% Remove labels for subchapters
+\usepackage{titlesec}
+\titlelabel{}
+
+%% Small page numbers
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\tiny\thepage}}
+\pagestyle{plain}
+
+\fi
+
+%% add space b/w number and footnote
+\let\oldfootnote\footnote
+\renewcommand\footnote[1]{\oldfootnote{\hspace{1mm}#1}}
+
+
+%% for ebook, remove top margin for ToC
+\ifebook
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{2em}
+\fi
+
+
+\begin{document}
+
+\selectlanguage{russian}
+
+\input{hyphenation}
+
+% add cover when set
+\ifx\COVERFACE\NIL
+\else
+\includepdf{\COVERFACE}
+\fi
+
+\iftitle
+  \input{title}
+\fi
+
+% opening page (UDK & BBK) / annotation
+\ifdmk
+  \includepdf[pages={1}]{media/dmk_input_page.pdf}
+\else
+  \input{abstract}
+\fi
+
+%% correct ToC top margin for large
+\iflarge
+\setlength{\cftbeforetoctitleskip}{35mm}
+\fi
+
+%%
+%% ToC https://tex.stackexchange.com/questions/41555/
+%%
+\let\Contentsline\contentsline
+\renewcommand\contentsline[3]{\thispagestyle{empty}\Contentsline{#1}{#2}{#3}}
+\cleardoublepage
+\tableofcontents
+
+\input{exit}
+
+\clearpage
+\input{about}
+
+%% \blank\include{ch1-zip}
+%% \blank\include{ch2-db}
+%% \blank\include{ch3-repl}
+
+% works only in book class
+\ifprint
+\backmatter
+\fi
+
+\include{afterword}
+
+% https://tex.stackexchange.com/questions/203720/
+\makeatletter\@openrightfalse\makeatother
+
+%% \printindex
+
+%% \ifdmk
+%%   \input{exit}
+%%   \includepdf[pages={1}]{media/dmk_output_page.pdf}
+%% \fi
+
+%% \ifx\COVERBACK\NIL
+%% \else
+%% \includepdf{\COVERBACK}
+%% \fi
+
+\end{document}
