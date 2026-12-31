@@ -39,6 +39,8 @@
 \newlength{\marginparoffset}
 \setlength{\marginparoffset}{0mm}
 
+\usepackage{paratype}
+
 \usepackage{cmap}
 
 \usepackage[T1,T2A]{fontenc}
@@ -218,21 +220,21 @@
 \input{hyphenation}
 
 % add cover when set
-\ifx\COVERFACE\NIL
-\else
-\includepdf{\COVERFACE}
-\fi
+%% \ifx\COVERFACE\NIL
+%% \else
+%% \includepdf{\COVERFACE}
+%% \fi
 
-\iftitle
-  \input{title}
-\fi
+%% \iftitle
+%%   \input{title}
+%% \fi
 
 % opening page (UDK & BBK) / annotation
-\ifdmk
-  \includepdf[pages={1}]{media/dmk_input_page.pdf}
-\else
-  \input{abstract}
-\fi
+%% \ifdmk
+%%   \includepdf[pages={1}]{media/dmk_input_page.pdf}
+%% \else
+%%   \input{abstract}
+%% \fi
 
 %% correct ToC top margin for large
 \iflarge
