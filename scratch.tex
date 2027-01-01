@@ -1,4 +1,8 @@
 
+
+%
+% foo........bar pairs
+%
 \usepackage{tabularx}
 \usepackage{multicol}
 
@@ -15,3 +19,17 @@
   \price{Bagel \& Butter}{\$3.75}
   \price{Avocado Toast}{\$9.50}
 \end{multicols}
+
+
+
+%
+% fit verbatim content to page width
+%
+\usepackage{fancyvrb,graphicx}
+\begin{SaveVerbatim}{mycode}
+line 1
+line 2
+\end{SaveVerbatim}
+\scalebox{0.8}{\BUseVerbatim{mycode}}
+
+\noindent\resizebox{\columnwidth}{!}{\begin{english}\BUseVerbatim{mycode}\end{english}}
