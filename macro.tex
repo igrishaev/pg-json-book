@@ -151,3 +151,18 @@
 \newcommand{\code}[1]{\begin{english}\ttfamily\hyphenchar\font=45\relax{#1}\end{english}}
 
 \newcommand{\angles}[1]{\textlangle{}#1\textrangle{}}
+
+\newcommand{\dotpair}[2]{%
+  \noindent\makebox[\linewidth][s]{#1\ \dotfill\ #2}\par
+}
+
+\newenvironment{changemargin}[2]{%
+  \begin{list}{}{%
+    \setlength{\topsep}{0pt}%
+    \setlength{\leftmargin}{#1}%
+    \setlength{\rightmargin}{#2}%
+    \setlength{\listparindent}{\parindent}%
+    \setlength{\itemindent}{\parindent}%
+    \setlength{\parsep}{\parskip}%
+  }%
+  \item[]}{\end{list}}

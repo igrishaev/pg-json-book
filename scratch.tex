@@ -1,0 +1,17 @@
+
+\usepackage{tabularx}
+\usepackage{multicol}
+
+\newcommand{\price}[2]{%
+  \noindent\makebox[\linewidth][s]{#1\ \dotfill\ #2}\par
+}
+
+\begin{multicols}{2}
+  \price{Espresso}{\$3.50}
+  \price{Americano}{\$4.00}
+  \price{Cappuccino}{\$4.75}
+  \columnbreak
+  \price{Croissant}{\$4.25}
+  \price{Bagel \& Butter}{\$3.75}
+  \price{Avocado Toast}{\$9.50}
+\end{multicols}

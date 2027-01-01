@@ -1198,42 +1198,42 @@ select * from payments where amount = 10000 and currency = 'USD'
 
 Приведем характеристики случайных товаров с маркетплейсов. Игровой ноутбук:
 
-\begin{english}
-  \begin{text}
-Процессор..................Intel Core i7 240H
-Частота процессора.........2500
-Ядер процессора............10
-Тип памяти.................DDR5
-Частота памяти.............5600
-Наличие микрофона..........да
-Беспроводные интерфейсы....Bluetooth, Wi-Fi
-Интерфейсы.................Ethernet, USB 3.2 Gen2 Type A x 2
-  \end{text}
-\end{english}
+TODO
+
+\begin{changemargin}{1cm}{1cm}
+  \begin{small}
+    \dotpair{\textbf{Ядер процессора}}{10}
+    \dotpair{\textbf{Тип памяти}}{DDR5}
+    \dotpair{\textbf{Частота памяти}}{5600}
+    \dotpair{\textbf{Наличие микрофона}}{да}
+    \dotpair{\textbf{Беспроводные интерфейсы}}{Bluetooth, Wi-Fi}
+    \dotpair{\textbf{Интерфейсы}}{Ethernet, USB 3.2 Gen2 Type A x 2}
+  \end{small}
+\end{changemargin}
 
 \noindent
 Футболка:
 
-\begin{english}
-  \begin{text}
-Цвет товара.........черный
-Стиль...............повседневный
-Декор...............отсутствует
-Размер..............L/XL
-  \end{text}
-\end{english}
+\begin{changemargin}{1cm}{1cm}
+  \begin{small}
+    \dotpair{Цвет товара}{\textbf{черный}}
+    \dotpair{Стиль}{\textbf{повседневный}}
+    \dotpair{Декор}{\textbf{отсутствует}}
+    \dotpair{Размер}{\textbf{L/XL}}
+  \end{small}
+\end{changemargin}
 
 \noindent
 Спортивное питание:
 
-\begin{english}
-  \begin{text}
-Количество в упаковке.....12 штук
-Объем.....................1400
-Общий вес.................800
-Диетические особенности...без глютена, без сахара
-  \end{text}
-\end{english}
+\begin{changemargin}{1cm}{1cm}
+  \begin{small}
+    \dotpair{Количество в упаковке}{\emph{12 штук}}
+    \dotpair{Объем}{\emph{1400}}
+    \dotpair{Общий вес}{\emph{800}}
+    \dotpair{Диетические особенности}{\emph{без глютена, без сахара}}
+  \end{small}
+\end{changemargin}
 
 Проблема характеристик в том, что их много. Если вынести каждую их них в
 колонку, мы упремся в ограничение базы на их число. (В скобках отметим, что
@@ -1247,14 +1247,38 @@ Postgresql из исходного кода с заменой константы
 отсутствуют. Представим таблицу, где характеристикам назначены колонки. Вот как
 выглядят данные:
 
-%% |   id | title            | laptop.cpu_count | laptop.mem_freq | cloth.color | cloth.size | food.box_mass | food.diet_note |
-%% |------+------------------+------------------+-----------------+-------------+------------+---------------+----------------|
-%% | 1001 | Razor Flare 18   |               10 |            5600 |             |            |               |                |
-%% | 1002 | MSI Katana 13 XH |               12 |            3200 |             |            |               |                |
-%% | 2001 | T-Shirt White    |                  |                 | white       | L,X,XL     |               |                |
-%% | 2002 | Shirt Pop Blue   |                  |                 | blue        | XXL,S      |               |                |
-%% | 3001 | Mega Snack Plus  |                  |                 |             |            |          1400 | no gluten      |
-%% | 3002 | Protein Bomb     |                  |                 |             |            |          1200 | no sugar       |
+\newsavebox\myv
+
+\begin{lrbox}{\myv}\begin{minipage}{\textwidth}
+\begin{verbatim}
+┌──────┬──────────────────┬──────────────────┬─────────────────┬─────────────┬────────────┬───────────────┬────────────────┐
+│   id │ title            │ laptop.cpu_count │ laptop.mem_freq │ cloth.color │ cloth.size │ food.box_mass │ food.diet_note │
+├──────┼──────────────────┼──────────────────┼─────────────────┼─────────────┼────────────┼───────────────┼────────────────┤
+│ 1001 │ Razor Flare 18   │               10 │            5600 │             │            │               │                │
+│ 1002 │ MSI Katana 13 XH │               12 │            3200 │             │            │               │                │
+│ 2001 │ T-Shirt White    │                  │                 │ white       │ L,X,XL     │               │                │
+│ 2002 │ Shirt Pop Blue   │                  │                 │ blue        │ XXL,S      │               │                │
+│ 3001 │ Mega Snack Plus  │                  │                 │             │            │          1400 │ no gluten      │
+│ 3002 │ Protein Bomb     │                  │                 │             │            │          1200 │ no sugar       │
+└──────┴──────────────────┴──────────────────┴─────────────────┴─────────────┴────────────┴───────────────┴────────────────┘
+\end{verbatim}
+\end{minipage}\end{lrbox}
+
+\resizebox{0.2\textwidth}{!}{\usebox\myv}
+
+
+%% \begin{verbatim}
+%% ┌──────┬──────────────────┬──────────────────┬─────────────────┬─────────────┬────────────┬───────────────┬────────────────┐
+%% │   id │ title            │ laptop.cpu_count │ laptop.mem_freq │ cloth.color │ cloth.size │ food.box_mass │ food.diet_note │
+%% ├──────┼──────────────────┼──────────────────┼─────────────────┼─────────────┼────────────┼───────────────┼────────────────┤
+%% │ 1001 │ Razor Flare 18   │               10 │            5600 │             │            │               │                │
+%% │ 1002 │ MSI Katana 13 XH │               12 │            3200 │             │            │               │                │
+%% │ 2001 │ T-Shirt White    │                  │                 │ white       │ L,X,XL     │               │                │
+%% │ 2002 │ Shirt Pop Blue   │                  │                 │ blue        │ XXL,S      │               │                │
+%% │ 3001 │ Mega Snack Plus  │                  │                 │             │            │          1400 │ no gluten      │
+%% │ 3002 │ Protein Bomb     │                  │                 │             │            │          1200 │ no sugar       │
+%% └──────┴──────────────────┴──────────────────┴─────────────────┴─────────────┴────────────┴───────────────┴────────────────┘
+%% \end{verbatim}
 
 Характеристики ноутбуков для всех товаров, кроме ноутбуков, будут пустыми; то же
 самое относится к другим колонкам. Таблица превратилась в разреженную матрицу,
