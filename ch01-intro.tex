@@ -1247,24 +1247,28 @@ Postgresql из исходного кода с заменой константы
 отсутствуют. Представим таблицу, где характеристикам назначены колонки. Вот как
 выглядят данные:
 
-\newsavebox\myv
+\begin{figure}[H]
+  \centering
+  \resizebox{\columnwidth}{!}{\includesvg{media/ch01-intro/020-table-empty.svg}}
+\end{figure}
 
-\begin{lrbox}{\myv}\begin{minipage}{\textwidth}
-\begin{verbatim}
-┌──────┬──────────────────┬──────────────────┬─────────────────┬─────────────┬────────────┬───────────────┬────────────────┐
-│   id │ title            │ laptop.cpu_count │ laptop.mem_freq │ cloth.color │ cloth.size │ food.box_mass │ food.diet_note │
-├──────┼──────────────────┼──────────────────┼─────────────────┼─────────────┼────────────┼───────────────┼────────────────┤
-│ 1001 │ Razor Flare 18   │               10 │            5600 │             │            │               │                │
-│ 1002 │ MSI Katana 13 XH │               12 │            3200 │             │            │               │                │
-│ 2001 │ T-Shirt White    │                  │                 │ white       │ L,X,XL     │               │                │
-│ 2002 │ Shirt Pop Blue   │                  │                 │ blue        │ XXL,S      │               │                │
-│ 3001 │ Mega Snack Plus  │                  │                 │             │            │          1400 │ no gluten      │
-│ 3002 │ Protein Bomb     │                  │                 │             │            │          1200 │ no sugar       │
-└──────┴──────────────────┴──────────────────┴─────────────────┴─────────────┴────────────┴───────────────┴────────────────┘
-\end{verbatim}
-\end{minipage}\end{lrbox}
 
-\resizebox{0.2\textwidth}{!}{\usebox\myv}
+%% \newsavebox\myv
+%% \begin{lrbox}{\myv}\begin{minipage}{\textwidth}
+%% \begin{verbatim}
+%% ┌──────┬──────────────────┬──────────────────┬─────────────────┬─────────────┬────────────┬───────────────┬────────────────┐
+%% │   id │ title            │ laptop.cpu_count │ laptop.mem_freq │ cloth.color │ cloth.size │ food.box_mass │ food.diet_note │
+%% ├──────┼──────────────────┼──────────────────┼─────────────────┼─────────────┼────────────┼───────────────┼────────────────┤
+%% │ 1001 │ Razor Flare 18   │               10 │            5600 │             │            │               │                │
+%% │ 1002 │ MSI Katana 13 XH │               12 │            3200 │             │            │               │                │
+%% │ 2001 │ T-Shirt White    │                  │                 │ white       │ L,X,XL     │               │                │
+%% │ 2002 │ Shirt Pop Blue   │                  │                 │ blue        │ XXL,S      │               │                │
+%% │ 3001 │ Mega Snack Plus  │                  │                 │             │            │          1400 │ no gluten      │
+%% │ 3002 │ Protein Bomb     │                  │                 │             │            │          1200 │ no sugar       │
+%% └──────┴──────────────────┴──────────────────┴─────────────────┴─────────────┴────────────┴───────────────┴────────────────┘
+%% \end{verbatim}
+%% \end{minipage}\end{lrbox}
+%% \resizebox{\columnwidth}{!}{\usebox\myv}
 
 
 %% \begin{verbatim}
