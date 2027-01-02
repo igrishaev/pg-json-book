@@ -1245,7 +1245,7 @@ Postgresql из исходного кода с заменой константы
 отсутствуют. Представим таблицу, где характеристикам назначены колонки. Вот как
 выглядят данные:
 
-\begin{SaveVerbatim}{code}
+\begin{result}
 ┌──────┬──────────────────┬──────────────────┬─────────────────┬─────────────┬────────────┬───────────────┬────────────────┐
 │   id │ title            │ laptop.cpu_count │ laptop.mem_freq │ cloth.color │ cloth.size │ food.box_mass │ food.diet_note │
 ├──────┼──────────────────┼──────────────────┼─────────────────┼─────────────┼────────────┼───────────────┼────────────────┤
@@ -1256,8 +1256,7 @@ Postgresql из исходного кода с заменой константы
 │ 3001 │ Mega Snack Plus  │                  │                 │             │            │          1400 │ no gluten      │
 │ 3002 │ Protein Bomb     │                  │                 │             │            │          1200 │ no sugar       │
 └──────┴──────────────────┴──────────────────┴─────────────────┴─────────────┴────────────┴───────────────┴────────────────┘
-\end{SaveVerbatim}
-\noindent\resizebox{\columnwidth}{!}{\begin{english}\BUseVerbatim{code}\end{english}}
+\end{result}
 
 Характеристики ноутбуков для всех товаров, кроме ноутбуков, будут пустыми; то же
 самое относится к другим колонкам. Таблица превратилась в разреженную матрицу,
@@ -1327,7 +1326,7 @@ where items.id = item_props.item_id;
   \end{sql}
 \end{english}
 
-\begin{SaveVerbatim}{code}
+\begin{result}
 ┌──────┬──────────────────┬─────────┬──────────────────┬───────────┐
 │  id  │      title       │ item_id │     property     │   value   │
 ├──────┼──────────────────┼─────────┼──────────────────┼───────────┤
@@ -1344,8 +1343,7 @@ where items.id = item_props.item_id;
 │ 3002 │ Protein Bomb     │    3002 │ food.box_mass    │ 1200      │
 │ 3002 │ Protein Bomb     │    3002 │ food.diet_note   │ no sugar  │
 └──────┴──────────────────┴─────────┴──────────────────┴───────────┘
-\end{SaveVerbatim}
-\noindent\resizebox{\columnwidth}{!}{\begin{english}\BUseVerbatim{code}\end{english}}
+\end{result}
 
 Таблицу \code{item\_props} можно наполнять бесконечно, не волнуясь о числе
 характеристик. Если ноутбуку понадобится новое свойство (объем видеопамяти), это
@@ -1408,7 +1406,7 @@ where items.id = item_props_json.item_id;
   \end{sql}
 \end{english}
 
-\begin{SaveVerbatim}{code}
+\begin{result}
 ┌──────┬──────────────────┬─────────┬──────────────────┬──────────────────┐
 │  id  │      title       │ item_id │     property     │      value       │
 ├──────┼──────────────────┼─────────┼──────────────────┼──────────────────┤
@@ -1425,8 +1423,7 @@ where items.id = item_props_json.item_id;
 │ 3002 │ Protein Bomb     │    3002 │ food.box_mass    │ 1200             │
 │ 3002 │ Protein Bomb     │    3002 │ food.diet_note   │ "no sugar"       │
 └──────┴──────────────────┴─────────┴──────────────────┴──────────────────┘
-\end{SaveVerbatim}
-\noindent\resizebox{\columnwidth}{!}{\begin{english}\BUseVerbatim{code}\end{english}}
+\end{result}
 
 Теперь характеристики~--- не просто строки. Во-первых, тип jsonb обладает
 грамматикой и не пропустит откровенный мусор. Во-вторых, приложение приводит
@@ -1474,7 +1471,7 @@ where items.id = grouped.item_id;
 функция \code{jsonb\_object\_agg}, которая принимает колонки ключей и значений. Если
 выполнить подзапрос grouped отдельно, получим следующий результат:
 
-\begin{SaveVerbatim}{code}
+\begin{result}
 ┌─────────┬──────────────────────────────────────────────────────────┐
 │ item_id │                          props                           │
 ├─────────┼──────────────────────────────────────────────────────────┤
@@ -1485,8 +1482,7 @@ where items.id = grouped.item_id;
 │    2002 │ {"cloth.size": "XXL,S", "cloth.color": "blue"}           │
 │    2001 │ {"cloth.size": "L,X,XL", "cloth.color": "white"}         │
 └─────────┴──────────────────────────────────────────────────────────┘
-\end{SaveVerbatim}
-\noindent\resizebox{\columnwidth}{!}{\begin{english}\BUseVerbatim{code}\end{english}}
+\end{result}
 
 Часть \code{update ... from} обновляет поле props по условию, что коды товаров
 равны.

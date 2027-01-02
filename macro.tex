@@ -166,3 +166,12 @@
     \setlength{\parsep}{\parskip}%
   }%
   \item[]}{\end{list}}
+
+%
+% Render a raw Postgres result fitting it into a page.
+%
+\NewDocumentEnvironment{result}{}%
+  {\VerbatimEnvironment\begin{SaveVerbatim}{result}}
+  {\end{SaveVerbatim}
+   \noindent\resizebox{\columnwidth}{!}{\begin{english}\BUseVerbatim{result}\end{english}}
+}
