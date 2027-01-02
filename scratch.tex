@@ -33,3 +33,22 @@ line 2
 \scalebox{0.8}{\BUseVerbatim{mycode}}
 
 \noindent\resizebox{\columnwidth}{!}{\begin{english}\BUseVerbatim{mycode}\end{english}}
+
+
+%
+% fit minted code into the page
+%
+\newsavebox{\mintedbox}
+
+\begin{english}
+\begin{lrbox}{\mintedbox}
+\RecustomVerbatimEnvironment{Verbatim}{BVerbatim}{}
+\begin{minted}{python}
+def very_long_function_name(parameter_one, parameter_two, parameter_three):
+    return parameter_one + parameter_two + parameter_three
+\end{minted}
+\end{lrbox}
+
+\noindent\resizebox{\textwidth}{!}{\usebox{\mintedbox}}
+
+\end{english}
