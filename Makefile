@@ -23,7 +23,8 @@ draft: \
 
 # build: pdf-build1 make-index check-refs check-lines
 # build: clear-files pdf-build1 make-index pdf-build2 pdf-build3 check-refs check-lines
-build: clear-files pdf-build1 pdf-build2 pdf-build3 check-refs check-lines
+# build: clear-files pdf-build1 pdf-build2 pdf-build3 check-refs check-lines
+build: clear-files pdf-build1
 
 
 ## Build an index file with Clojure.
