@@ -173,5 +173,5 @@
 \NewDocumentEnvironment{result}{}%
   {\VerbatimEnvironment\begin{SaveVerbatim}{result}}
   {\end{SaveVerbatim}
-   \noindent\resizebox{\columnwidth}{!}{\begin{english}\BUseVerbatim{result}\end{english}}
+   \noindent\adjustbox{max width=\textwidth}{\begin{english}\BUseVerbatim{result}\end{english}}
 }

@@ -65,8 +65,7 @@ select id, name, age from users;
   \end{sql}
 \end{english}
 
-\begin{english}
-  \begin{text}
+\begin{result}
 ┌────┬──────┬─────┐
 │ id │ name │ age │
 ├────┼──────┼─────┤
@@ -74,8 +73,7 @@ select id, name, age from users;
 │  2 │ John │  34 │
 │  3 │ Juan │  51 │
 └────┴──────┴─────┘
-  \end{text}
-\end{english}
+\end{result}
 
 Если выбрать только два столбца, получим таблицу, усеченную по горизонтали. В
 реляционной алгебре это называется проекцией:
@@ -86,8 +84,7 @@ select id, age from users;
   \end{sql}
 \end{english}
 
-\begin{english}
-  \begin{text}
+\begin{result}
 ┌────┬─────┐
 │ id │ age │
 ├────┼─────┤
@@ -95,8 +92,7 @@ select id, age from users;
 │  2 │  34 │
 │  3 │  51 │
 └────┴─────┘
-  \end{text}
-\end{english}
+\end{result}
 
 Оператор \code{WHERE} накладывает условие на строки. С ним мы отбросим часть из
 них и получим таблицу, уменьшенную по вертикали. В терминах реляционной алгебры
@@ -111,15 +107,13 @@ select id, name from users where age between 18 and 49
 Операторы \code{SELECT} и \code{WHERE} срезали данные с двух сторон, но итоговый
 результат~--- таблица:
 
-\begin{english}
-  \begin{text}
+\begin{result}
 ┌────┬──────┐
 │ id │ name │
 ├────┼──────┤
 │  2 │ John │
 └────┴──────┘
-  \end{text}
-\end{english}
+\end{result}
 
 Оператор \code{JOIN} (соединение), напротив, расширяет таблицу по горизонтали. Ниже мы
 соединяем пользователей с их профилями по ссылочному полю.
@@ -144,8 +138,7 @@ join profiles p on u.id = p.user_id;
 
 Итоговая таблица содержит поля обеих таблиц:
 
-\begin{english}
-  \begin{text}
+\begin{result}
 ┌────┬──────┬─────┬─────────┬────────────┬─────────┐
 │ id │ name │ age │ user_id │    job     │ is_open │
 ├────┼──────┼─────┼─────────┼────────────┼─────────┤
@@ -153,9 +146,7 @@ join profiles p on u.id = p.user_id;
 │  2 │ John │  34 │       2 │ programmer │ f       │
 │  3 │ Juan │  51 │       3 │ tester     │ t       │
 └────┴──────┴─────┴─────────┴────────────┴─────────┘
-  \end{text}
-\end{english}
-
+\end{result}
 
 Даже такой примитивный запрос, как \code{select 1 as x}, возвращает таблицу. В
 ней одна колонка с именем x и одна запись с кортежем \code{(1, )}:
@@ -166,15 +157,13 @@ select 1 as x;
   \end{sql}
 \end{english}
 
-\begin{english}
-  \begin{text}
+\begin{result}
 ┌───┐
 │ x │
 ├───┤
 │ 1 │
 └───┘
-  \end{text}
-\end{english}
+\end{result}
 
 Возможно, кому-то этот подход напомнил Matlab, где любое значение считается
 матрицей, пусть даже размера 1x1.
@@ -252,16 +241,14 @@ select id, name from users where age > 18;
   \end{sql}
 \end{english}
 
-\begin{english}
-  \begin{text}
+\begin{result}
 ┌────┬──────┐
 │ id │ name │
 ├────┼──────┤
 │  2 │ John │
 │  3 │ Juan │
 └────┴──────┘
-  \end{text}
-\end{english}
+\end{result}
 
 Решение на SQL короче, однако мы усложним пример. Предположим, у пользователей
 есть профили. Вдобавок к отбору по возрасту нужно оставить тех пользователей, в
@@ -352,17 +339,13 @@ where u.age > 18 and p.is_open;
   \end{sql}
 \end{english}
 
-
-\begin{english}
-  \begin{text}
+\begin{result}
 ┌────┬──────┬─────┬─────────┬────────┬─────────┐
 │ id │ name │ age │ user_id │ job    │ is_open │
 ├────┼──────┼─────┼─────────┼────────┼─────────┤
 │  3 │ Juan │  51 │       3 │ tester │ t       │
 └────┴──────┴─────┴─────────┴────────┴─────────┘
-  \end{text}
-\end{english}
-
+\end{result}
 
 И снова третий вариант~--- самый короткий, однако преимущество не только в
 этом. SQL декларативен: он не указывает порядка действий, не требует циклов и
@@ -460,8 +443,7 @@ CouchDB). От хранилищ <<ключ--значение>> они отлич
 \noindent
 при вставке раскладывается на пары:
 
-\begin{english}
-  \begin{text}
+\begin{result}
 id                   "123456"
 title                "Some Document"
 attrs.code           662234
@@ -470,8 +452,7 @@ attrs.users.0.id     1
 attrs.users.0.email  user1@test.com
 attrs.users.1.id     2
 attrs.users.1.email  user2@test.com
-  \end{text}
-\end{english}
+\end{result}
 
 Чтобы найти документы по атрибутам, для некоторых путей строят индекс. В
 запросах используется либо доменный язык (DSL), либо похожее не XPath
@@ -609,7 +590,6 @@ where u.age > 18 and p.is_open;
 [[{:db/id 96757023244368, :user/name "Juan", :user/age 51}]]
   \end{clojure}
 \end{english}
-
 
 Как и в случае с SQL, запрос на Datalog занял меньше строк, чем код на
 Clojure. Специализированное решение~--- всегда более емкое.

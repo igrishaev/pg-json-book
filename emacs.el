@@ -10,3 +10,4 @@
 (wrap-region-add-wrapper "\\begin{english}\n  \\begin{python}"  "  \\end{python}\n\\end{english}"  "p"   'latex-mode)
 (wrap-region-add-wrapper "\\begin{english}\n  \\begin{clojure}" "  \\end{clojure}\n\\end{english}" "j"   'latex-mode)
 (wrap-region-add-wrapper "\\begin{english}\n  \\begin{json}"    "  \\end{json}\n\\end{english}"    "j"   'latex-mode)
+(wrap-region-add-wrapper "\\begin{result}\n"                    "\\end{result}\n"                  "r"   'latex-mode)

@@ -39,19 +39,19 @@
 \newlength{\marginparoffset}
 \setlength{\marginparoffset}{0mm}
 
-\usepackage{paratype}
-
-\usepackage{cmap}
+\usepackage{paratype} % paratype fonts
+\usepackage{cmap} % for pdf
 
 \usepackage[T1,T2A]{fontenc}
 \usepackage{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage[english,russian]{babel}
 
-\usepackage{tabularx}
-\usepackage{multicol}
-\usepackage{fancyvrb}
-\usepackage{pmboxdraw}
+%% \usepackage{tabularx}
+%% \usepackage{multicol}
+\usepackage{fancyvrb} % better verbatim (with boxes)
+\usepackage{pmboxdraw} % unicode table characters
+\usepackage{adjustbox} % downscale only if larger
 
 % ToC
 \usepackage{tocloft}
